@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Important Question 👀</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffb2ec; /* main background */
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .card {
+      background: #f859d4;
+      padding: 40px 50px;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      text-align: center;
+      width: 380px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 30px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      position: absolute;
+      padding: 12px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #yes {
+      background: #22c55e;
+      color: #052e16;
+      left: 40px;
+    }
+
+    #no {
+      background: #ef4444;
+      color: white;
+      left: 180px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Will you go on a date with me? 💖</h1>
+
+    <div class="buttons">
+      <button id="yes" onclick="yesClicked()">Yes 😊</button>
+      <button id="no">No </button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const container = document.querySelector(".buttons");
+
+    noBtn.addEventListener("mouseover", () => {
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          width:100vw;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          background:#111827;
+          color:white;
+          font-family:Arial, sans-serif;
+          text-align:center;
+          transition: background 0.4s ease;
+        ">
+          <h1 style="font-size:26px; line-height:1.5;">
+            Okay… <br>
+            Well… this just got interesting! <br><br> 
+          </h1>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
